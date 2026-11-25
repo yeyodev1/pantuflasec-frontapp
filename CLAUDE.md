@@ -102,7 +102,7 @@ En componentes: `$ink`, `$accent`, `@include from('md')`, `@include container` �
   `orden`, `pagina`), `/producto/:slug`, `/checkout`, `/pay-response` (vuelta de PayPhone),
   `/pedido/:token`. **Admin** (`requiresAdmin`): `/admin/productos`, `/admin/productos/:slug|nuevo`,
   `/admin/pedidos`, `/admin/pedidos/:id`, `/admin/usuarios`, `/admin/portada`, `/admin/galeria`,
-  `/admin/envios`, `/admin/pagos`, `/admin/archivos`. `AdminShell` es el marco: sidebar en escritorio y barra
+  `/admin/envios`, `/admin/pagos`, `/admin/archivos`, `/admin/descuentos`. `AdminShell` es el marco: sidebar en escritorio y barra
   inferior en móvil.
 - **Carrito:** `stores/cart.ts` (Pinia + localStorage `pantuflasec.cart`). Guarda una copia de
   precio e imagen; el backend revalida al crear el pedido. `CartDrawer` se abre al agregar.
@@ -151,6 +151,10 @@ En componentes: `$ink`, `$accent`, `@include from('md')`, `@include container` �
 - **"Mostrar en el inicio"** (`showOnHome`, check en el editor): `HomeCollections` lista esos
   productos agrupados por colección, cada grupo con su título y "Ver todo" a la colección. Es la
   forma fácil de poner una campaña (flores amarillas) en el home sin tocar la portada.
+- **Descuentos por categoría** (`/admin/descuentos`, `AdminDiscountsView`): el admin pone un % por
+  categoría y el back ya devuelve los precios rebajados. La tarjeta y la página de producto pintan
+  la etiqueta roja "-N%" y tachan `listPrice()` (`utils/product.ts`: original por talla). Los tipos
+  de catálogo viven en `types/product.ts` (reexportados desde `types/index.ts`).
 - **Redes:** `socialLinks` en `config/site.ts` (Instagram, TikTok, Facebook) alimenta menú y pie.
 - **Meta Pixel:** `utils/pixel.ts`. Sin `VITE_META_PIXEL_ID` es un no-op. Eventos: PageView por
   ruta, ViewContent, AddToCart, InitiateCheckout, Purchase (con `order_id`).
