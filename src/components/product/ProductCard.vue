@@ -2,13 +2,14 @@
 import { computed } from 'vue'
 import type { Product } from '@/types'
 import { formatMoney } from '@/utils/format'
-import { inStock, mainImage, priceRange } from '@/utils/product'
+import { inStock, listPrice, mainImage, priceRange } from '@/utils/product'
 import QuickAdd from './QuickAdd.vue'
 
 const props = defineProps<{ product: Product }>()
 
 const range = computed(() => priceRange(props.product))
 const available = computed(() => inStock(props.product))
+const compareAt = computed(() => listPrice(props.product))
 const hasVariants = computed(() => props.product.variants.length > 0)
 </script>
 
@@ -17,6 +18,7 @@ const hasVariants = computed(() => props.product.variants.length > 0)
     <div class="card__media">
       <img :src="mainImage(product)" :alt="product.name" loading="lazy" width="400" height="400" />
       <span v-if="!available" class="card__badge card__badge--out">Agotado</span>
+      <span v-else-if="product.discountPercent" class="card__badge card__badge--sale">-{{ product.discountPercent }}%</span>
       <span v-else-if="product.newArrival" class="card__badge card__badge--new">Nuevo</span>
       <span v-else-if="product.featured" class="card__badge">Destacado</span>
       <QuickAdd v-if="available" :product="product" />
@@ -27,8 +29,8 @@ const hasVariants = computed(() => props.product.variants.length > 0)
       <p class="card__price">
         <span v-if="range.min !== range.max" class="card__from">desde</span>
         {{ formatMoney(range.min) }}
-        <s v-if="product.compareAtPrice" class="card__compare">
-          {{ formatMoney(product.compareAtPrice) }}
+        <s v-if="compareAt" class="card__compare">
+          {{ formatMoney(compareAt) }}
         </s>
       </p>
       <p v-if="hasVariants" class="card__meta">
@@ -91,6 +93,11 @@ const hasVariants = computed(() => props.product.variants.length > 0)
 
     &--new {
       background: $price;
+      color: $surface;
+    }
+
+    &--sale {
+      background: $danger;
       color: $surface;
     }
   }
