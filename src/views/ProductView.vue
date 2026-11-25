@@ -10,16 +10,15 @@ import StickyBuyBar from '@/components/product/StickyBuyBar.vue'
 import ProductZoom from '@/components/product/ProductZoom.vue'
 import ImageLightbox from '@/components/product/ImageLightbox.vue'
 import SkeletonBox from '@/components/ui/SkeletonBox.vue'
-import { onMounted, onUnmounted, ref, watchEffect } from 'vue'
+import { onMounted, onUnmounted, ref, watch, watchEffect } from 'vue'
 import { useWhatsApp } from '@/composables/useWhatsApp'
 import { useCartStore } from '@/stores/cart'
 import { pixel } from '@/utils/pixel'
-import { watch } from 'vue'
 
 const cart = useCartStore()
 const wa = useWhatsApp()
 
-const { product, loading, error, variant, imageIndex, qty, price, maxQty, canBuy, pick, related } =
+const { product, loading, error, variant, imageIndex, qty, price, compareAt, maxQty, canBuy, pick, related } =
   useProductPage()
 
 // El WhatsApp global sabe qué producto está viendo el cliente mientras esté aquí.
@@ -113,7 +112,8 @@ function addToCart() {
           <h1 class="info__name">{{ product.name }}</h1>
           <p class="info__price">
             {{ formatMoney(price) }}
-            <s v-if="product.compareAtPrice" class="info__compare">{{ formatMoney(product.compareAtPrice) }}</s>
+            <s v-if="compareAt" class="info__compare">{{ formatMoney(compareAt) }}</s>
+            <span v-if="product.discountPercent" class="info__sale">-{{ product.discountPercent }}%</span>
             <small class="info__tax">IVA incluido</small>
           </p>
 
@@ -272,6 +272,16 @@ function addToCart() {
     font-size: $text-sm;
     font-weight: 400;
     color: $ink-muted;
+    margin-left: 0.4rem;
+  }
+
+  &__sale {
+    font-size: $text-xs;
+    font-weight: 700;
+    color: $surface;
+    background: $danger;
+    border-radius: $radius-pill;
+    padding: 0.15rem 0.5rem;
     margin-left: 0.4rem;
   }
 
