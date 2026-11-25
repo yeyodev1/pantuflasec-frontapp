@@ -98,6 +98,12 @@ const routes: Array<RouteRecordRaw> = [
     meta: { title: 'Portada', requiresAuth: true, roles: ['admin'] },
   },
   {
+    path: '/admin/descuentos',
+    name: 'AdminDiscounts',
+    component: () => import('@/views/admin/AdminDiscountsView.vue'),
+    meta: { title: 'Descuentos', requiresAuth: true, roles: ['admin'] },
+  },
+  {
     path: '/admin/envios',
     name: 'AdminShipping',
     component: () => import('@/views/admin/AdminShippingView.vue'),
