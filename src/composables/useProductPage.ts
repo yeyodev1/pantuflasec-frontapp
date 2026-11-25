@@ -2,7 +2,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { productService } from '@/services/product.service'
 import type { ApiError, Product, ProductVariant } from '@/types'
-import { variantPrice } from '@/utils/product'
+import { listPrice, variantPrice } from '@/utils/product'
 import { track, waitForImages } from '@/composables/usePreloader'
 
 /** Carga del producto por slug y selección de variante/imagen. */
@@ -45,6 +45,7 @@ export function useProductPage() {
   })
 
   const price = computed(() => (product.value ? variantPrice(product.value, variant.value) : 0))
+  const compareAt = computed(() => (product.value ? listPrice(product.value, variant.value) : null))
   const needsVariant = computed(() => (product.value?.variants.length ?? 0) > 0)
   const maxQty = computed(() => (variant.value ? variant.value.stock : 99))
   const canBuy = computed(() => {
@@ -59,5 +60,5 @@ export function useProductPage() {
     qty.value = Math.min(qty.value, v.stock)
   }
 
-  return { product, loading, error, variant, imageIndex, qty, price, needsVariant, maxQty, canBuy, pick, related }
+  return { product, loading, error, variant, imageIndex, qty, price, compareAt, needsVariant, maxQty, canBuy, pick, related }
 }
