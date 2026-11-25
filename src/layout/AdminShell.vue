@@ -15,6 +15,7 @@ const links = computed(() => {
   const all = [
     { to: '/admin/pedidos', label: 'Pedidos', icon: 'fa-solid fa-receipt', roles: ['admin', 'staff'], badge: pending.value },
     { to: '/admin/productos', label: 'Productos', icon: 'fa-solid fa-box', roles: ['admin'] },
+    { to: '/admin/descuentos', label: 'Descuentos', icon: 'fa-solid fa-tags', roles: ['admin'] },
     { to: '/admin/portada', label: 'Portada', icon: 'fa-solid fa-image', roles: ['admin'] },
     { to: '/admin/galeria', label: 'Galería', icon: 'fa-solid fa-panorama', roles: ['admin'] },
     { to: '/admin/envios', label: 'Envíos', icon: 'fa-solid fa-truck-fast', roles: ['admin'] },
