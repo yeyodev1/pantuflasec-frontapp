@@ -1,5 +1,5 @@
 import APIBase from './httpBase'
-import type { BrandCandidate, HeroSettings, PaymentSettings, ShippingMethodSetting } from '@/types'
+import type { BrandCandidate, CategoryDiscounts, HeroSettings, PaymentSettings, ShippingMethodSetting } from '@/types'
 
 /** Ajustes editables desde el panel: portada del home y métodos de pago manuales. */
 class SettingService extends APIBase {
@@ -37,6 +37,16 @@ class SettingService extends APIBase {
   /** Copia el logo elegido a Cloudinary y devuelve la URL definitiva. */
   async importBankLogo(candidate: BrandCandidate): Promise<{ url: string; publicId: string }> {
     const { data } = await this.post<{ url: string; publicId: string }>('settings/bank-logo/import', candidate)
+    return data
+  }
+
+  async discounts(): Promise<CategoryDiscounts> {
+    const { data } = await this.get<CategoryDiscounts>('settings/discounts')
+    return data
+  }
+
+  async updateDiscounts(input: CategoryDiscounts): Promise<CategoryDiscounts> {
+    const { data } = await this.put<CategoryDiscounts>('settings/discounts', input)
     return data
   }
 
