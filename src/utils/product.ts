@@ -9,6 +9,18 @@ export function variantPrice(product: Product, variant?: ProductVariant | null):
   return variant?.price ?? product.price
 }
 
+/**
+ * Precio tachado. Con descuento de categoría es el de antes del descuento (por
+ * talla); sin descuento, el "precio anterior" que el admin escribió a mano.
+ */
+export function listPrice(product: Product, variant?: ProductVariant | null): number | null {
+  if (!product.discountPercent) return product.compareAtPrice
+  if (variant) return variant.listPrice ?? product.compareAtPrice
+  // Sin talla elegida: el original del más barato, que es el que se muestra.
+  const prices = product.variants.map((v) => v.listPrice ?? product.compareAtPrice ?? product.price)
+  return prices.length ? Math.min(...prices) : product.compareAtPrice
+}
+
 /** Rango "desde $15" cuando las variantes tienen precios distintos. */
 export function priceRange(product: Product): { min: number; max: number } {
   const prices = product.variants.map((v) => v.price ?? product.price)
