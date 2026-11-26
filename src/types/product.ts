@@ -72,5 +72,11 @@ export interface ProductQuery {
   limit?: number
 }
 
-/** Porcentaje de descuento por categoría que edita el admin en /admin/descuentos. */
-export type CategoryDiscounts = Partial<Record<Category, number>>
+/** Tramo "desde $from → percent %"; un descuento plano es un tramo desde 0. */
+export interface PriceTier {
+  from: number
+  percent: number
+}
+
+/** Descuentos por categoría que edita el admin en /admin/descuentos. */
+export type CategoryDiscounts = Partial<Record<Category, PriceTier[]>>
