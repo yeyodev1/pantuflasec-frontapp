@@ -152,7 +152,8 @@ En componentes: `$ink`, `$accent`, `@include from('md')`, `@include container` �
   productos agrupados por colección, cada grupo con su título y "Ver todo" a la colección. Es la
   forma fácil de poner una campaña (flores amarillas) en el home sin tocar la portada.
 - **Descuentos por categoría** (`/admin/descuentos`, `AdminDiscountsView`): el admin pone un % por
-  categoría y el back ya devuelve los precios rebajados. La tarjeta y la página de producto pintan
+  categoría, o varios rangos de precio ("desde $X → Y %", pedido para peluches de $10 a $125), y
+  el back ya devuelve los precios rebajados. La tarjeta y la página de producto pintan
   la etiqueta roja "-N%" y tachan `listPrice()` (`utils/product.ts`: original por talla). Los tipos
   de catálogo viven en `types/product.ts` (reexportados desde `types/index.ts`).
 - **Redes:** `socialLinks` en `config/site.ts` (Instagram, TikTok, Facebook) alimenta menú y pie.
